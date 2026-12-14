@@ -214,3 +214,6 @@ workflows aren't affected. (2026-11-17)
   `sso-config.write`. Read-only audit log needs `audit-logs.readonly`.
 - The UI users list renders ~20 rows at a time and its save runs inside a frame
   the Chrome extension can't see, which is another reason to use the API. (2026-11-23)
+
+## Email reply threading (verified 2026-11-30)
+`POST /conversations/messages` with `type: Email`: `replyMessageId` must be the **email** id from `meta.email.messageIds[0]`, not the conversation message `id` (that gives `CONVERSATIONS_MSG_REPLY_NOT_FOUND`). Passing the same value as `threadId` gives `CONVERSATIONS_MSG_THREAD_NOT_FOUND`, so leave `threadId` out. With no `emailFrom`, it sends from the location's default sender, whoever signs the body, so set `emailFrom` when it matters.

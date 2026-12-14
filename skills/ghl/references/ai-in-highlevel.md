@@ -1,6 +1,20 @@
 # AI in HighLevel: native features, MCP, and APIs for agents
 
-Checked 2026-11-25. Every bullet ends with (source, date seen). "Last modified" dates are the date shown on the official page. HighLevel ships weekly; re-check anything that drives money or customer-facing behavior.
+Checked 2026-11-25, with changes up to 2026-12-14 in the next section. Every bullet ends with (source, date seen). "Last modified" dates are the date shown on the official page. HighLevel ships weekly; re-check anything that drives money or customer-facing behavior.
+
+## Changes since 2026-11-25 (seen 2026-12-14)
+
+On HighLevel's own changelog (https://ideas.gohighlevel.com/changelog):
+- Conversation AI can split a reply into several messages with human-like typos, and stops to answer if the lead writes mid-reply (2026-12-07).
+- IVR trigger: number pool calls can route to an IVR (feature preview, 2026-12-11).
+- Workflow Maps got access controls (2026-12-07).
+
+Reported only by third-party recaps, so check the official changelog before relying on them:
+- AI Studio can use your own tools while it builds: connectors (Google Calendar, Notion, Linear, GitHub, Figma, Gmail and more) plus any custom MCP server you add (Nov 30 to Dec 4 wave). (https://netpartners.marketing/highlevel-updates-week-november-30-december-4-2026/)
+- Managed Agents read whole web pages and open PDFs and Word files published on the web. A Media Storage Folder trigger runs an agent when files are added, changed or removed (an agent's own changes don't re-trigger it). (https://subaccounthq.com/start/gohighlevel-new-features/, https://www.ghlweekly.app/updates/highlevel-updates-december-2026/)
+- GPT-4.1 and GPT-4.1 Mini retire on 2026-12-15. Agents on them get a one-click switch and move automatically after that date, so re-test prompts that depended on them.
+- LevelUp Day 2026: generate a Managed Agent from an n8n workflow export, and stricter approval controls before agents submit forms, make payments or publish. (https://www.gohighlevel.com/post/levelup-day-2026-the-next-evolution-of-highlevel-features-and-enhancements)
+
 
 ## Routing: which feature or API for which job
 

@@ -135,7 +135,7 @@ Genuinely UI-only. Don't hunt for an endpoint.
   builder canvas DOM instead (see SKILL.md). Note this is a genuine `404`, not a
   scope `401` — no PIT scope or OAuth app changes it.
 - `POST /funnels/funnel` — **funnels cannot be created via API**
-- `GET /courses/`, `/courses/courses-exporter` — no courses/memberships API
+- ~~no courses/memberships API~~ **Superseded 2026-11-25:** HighLevel's public **Courses API v3** (`Version: v3`, `locationId` query, sub-account PIT, scopes `courses.readonly`/`courses.write`). Proven: list courses/modules/lessons and `PUT /courses/products/{productId}/lessons/{lessonId}` with `{"description": html}`. See `references/courses-api-v3.md`.
 - `GET /hooks/` — no webhook-management API at this path
 - `GET /contacts/tasks/search` — use `/contacts/{id}/tasks` instead
 

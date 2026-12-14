@@ -1,4 +1,4 @@
-# Workflows API v3 (public, private beta), checked 2026-11-25
+# Workflows API v3 (public, private beta), checked 2026-12-11
 
 HighLevel has a real public API for workflows: create, read the full definition,
 edit, publish, delete, and read execution logs. It is switched on per sub-account
@@ -85,6 +85,15 @@ help article https://help.gohighlevel.com/support/solutions/articles/15500000950
 7. Still unknown: whether the trigger-bucket bug (older workflows with
    `isTriggerBucketMigrated` dropping triggers added through the builder API) also
    hits v3 trigger edits. Read the definition back after any trigger change. Record what you learn here.
+
+## Learned 2026-12-11: access can drop out without warning
+- Even on a location that's enrolled in the beta, the API can go away for hours: first `POST /definition/validate` and `PUT /definition` return `403 WORKFLOW_API_NOT_ENABLED_FOR_LOCATION` while reads still work, then reads 403 too. We saw it three times in early December 2026 (a few hours each); it came back by itself.
+- So probe with `validate` (it writes nothing) **before** you set a live workflow to draft. If validate 403s, don't touch the status, or you can be left with a draft you can't republish through the API.
+- Not enrolled yet? HighLevel gates the workflow endpoints: apply per sub-account in Agency Settings → Labs → Explore Private Betas. Enrolled and still getting 403s? Wait and retry, use the builder in Chrome for urgent edits (SKILL.md), and report the times to HighLevel Support.
+
+## Learned 2026-11-27 (Slack step added to live workflows)
+- A `slack_message` action validates and saves via v3 if you copy `attributes` from one that already works: `action {id: "public-channel"}`, `integration {id: "<team>-<user>", idType: "altId"}`, `channel {id: "C…", name}`, `text` (merge fields are fine). Build one Slack step in the UI, GET the definition, then reuse its attributes.
+- Round-tripping a definition drops some non-schema email metadata (`previewUrl`, `createdAt`, `templateCreationMode`) and `attributes.type` on `create_update_contact`. `template_id`, subject and from survive. Harmless, but diff before and after anyway.
 
 ## Learned 2026-11-24 (editing a live workflow)
 - `PUT /definition` on a **published** workflow is refused: "Workflow is published. Set it to draft before editing". Sequence: `PUT /status {"status":"draft"}` → `PUT /definition` → `PUT /status {"status":"published"}`. **Publish works with a sub-account PIT that has `workflows.publish`.**

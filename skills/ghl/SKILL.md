@@ -1,6 +1,6 @@
 ---
 name: ghl
-version: 1.0.0
+version: 1.1.0
 description: |
   GoHighLevel (GHL / LeadConnector / white-labeled HighLevel) working knowledge
   for agents. Use whenever a task touches a GHL sub-account: contacts,
@@ -20,7 +20,7 @@ description: |
 ## The one thing to know
 
 **There are two MCP servers, and the old one hides most of the platform.**
-(Checked 2026-11-25, details and sources in `references/ai-in-highlevel.md`.)
+(Checked 2026-11-25, December 2026 changes added 2026-12-14; details and sources in `references/ai-in-highlevel.md`.)
 
 - **Official MCP v2 (sign-in / OAuth)**: `https://services.leadconnectorhq.com/mcp/anthropic/v2`
   for Claude (claude.ai custom connector, or
@@ -114,6 +114,7 @@ When testing whether an endpoint exists on a live account:
 | **Create** a workflow only when v3 is not enabled (403) or can't express it | ghl-builder engine, else **UI** (browser-automatable) — see "The two builders are not alike" |
 | **Create** a funnel / page | **UI only** (`404`) and **not** reliably automatable — human required |
 | **Create/edit** a form or survey | **UI only for PITs** — IAM-blocked |
+| **Courses (memberships): read, edit lesson text + course custom CSS** | **Courses API v3** (`Version: v3`, `locationId` query, sub-account PIT with `courses.readonly`/`courses.write`). List courses, modules, lessons; `PUT` a lesson's `description` HTML (proven 2026-11-25). Back up first, re-read after. See `references/courses-api-v3.md`. Community course order, visibility and file attachments: browser |
 | Snapshots, SaaS config, agency settings | Agency-level, out of reach of a location PIT |
 
 - **Payload shapes, custom-field read/write, search DSL, the traps: `references/payloads-and-traps.md`** ← read before any write
@@ -121,7 +122,7 @@ When testing whether an endpoint exists on a live account:
 - Copy-paste working calls: `references/recipes.md`
 - Messaging depth + custom-object data model: `references/objects-and-messaging.md`
 - Known MCP bugs and workarounds: `references/mcp-gotchas.md`
-- **HighLevel's AI features, the official MCP v2, AI-agent APIs, prices (checked 2026-11-25): `references/ai-in-highlevel.md`**
+- **HighLevel's AI features, the official MCP v2, AI-agent APIs, prices (checked 2026-11-25, updated 2026-12-14): `references/ai-in-highlevel.md`**
 - **Calendars/appointments, agency users, old workflows, date waits (verified Nov 2026): `references/payloads-and-traps.md` → "Verified Nov 2026"** ← read before booking, cancelling, or changing user permissions
 - **Launching a funnel, webinar offer or checkout: `references/funnel-launch-qa.md`** ← run before go-live and after every edit. Checkout copy must match the sales page, coupon must match the page, format checked on desktop and phone. Any fail blocks launch
 
@@ -173,7 +174,9 @@ Three traps, all solvable:
   `\n`, not `\n\n`. Always verify with `innerText` — the a11y tree shows a
   misleading "Type a message" placeholder over real content.
 
-**Use Playwright, not the Chrome extension, for anything inside GHL.** Verified
+**When the API refuses a workflow edit, use the Claude in Chrome extension in your own signed-in Chrome (verified 2026-12-11).** Real coordinate clicks inside the builder iframe now work: node `⋯` menu → *Delete action* / *Delete all actions from here* (confirm dialog), `+` → search the action → fill the fields, the editor's `</>` source view to paste HTML, *Save action*, then the top-right *Save* (the publish toggle is kept). Deep links to `/automation/workflows/{id}` can load blank in the extension's tab: open the location dashboard, click *Automation*, search the workflow name and click it. The older note below is out of date for clicks.
+
+**(Older, 2026-07-22) Use Playwright, not the Chrome extension, for anything inside GHL.** Verified
 2026-07-22: the whole app renders in a cross-origin iframe
 (`client-app-automation-workflows.leadconnectorhq.com`). Playwright traverses it
 natively via `contentFrame()`. The Chrome extension cannot — its accessibility
